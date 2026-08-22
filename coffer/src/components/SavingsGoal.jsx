@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Target, Edit2, Check } from 'lucide-react';
 
-export function SavingsGoal({ balance, goal, setGoal }) {
+export function SavingsGoal({ balance, goal, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(goal.name);
   const [editTarget, setEditTarget] = useState(goal.target);
@@ -9,7 +9,7 @@ export function SavingsGoal({ balance, goal, setGoal }) {
   const handleSave = (e) => {
     e.preventDefault();
     if (editName && editTarget > 0) {
-      setGoal({ name: editName, target: parseFloat(editTarget) });
+      onUpdate({ ...goal, name: editName, target: parseFloat(editTarget) });
       setIsEditing(false);
     }
   };

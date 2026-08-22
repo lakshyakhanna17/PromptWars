@@ -17,14 +17,18 @@ export function TransactionList({ transactions, categories, onViewAll }) {
           
           return (
             <div key={t.id} className="flex justify-between items-center py-2 border-b border-black/[0.03] dark:border-white/[0.03] hover:bg-black/[0.03] dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-lg transition-colors">
-              <div>
-                <p className="text-black dark:text-white text-sm font-bold flex items-center gap-2">
-                  {t.note} 
-                  <span className="text-black/50 dark:text-white/50 text-[10px] font-mono font-normal bg-black/[0.03] dark:bg-white/[0.03] px-1.5 py-0.5 rounded border border-black/10 dark:border-white/10">{d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
+              <div className="flex-1 pr-2">
+                <p className="text-black dark:text-white text-sm font-bold break-words leading-tight mb-1.5 pr-2">
+                  {t.note}
                 </p>
-                {cat && <p className="text-black/50 dark:text-white/50 text-xs mt-0.5 tracking-wide uppercase">{cat.name}</p>}
+                <div className="flex items-center gap-2 flex-wrap">
+                  {cat && <span className="text-black/50 dark:text-white/50 text-[10px] font-bold tracking-wide uppercase">{cat.name}</span>}
+                  <span className="text-black/50 dark:text-white/50 text-[10px] font-mono font-normal bg-black/[0.03] dark:bg-white/[0.03] px-1.5 py-0.5 rounded border border-black/10 dark:border-white/10 whitespace-nowrap flex-shrink-0">
+                    {d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
               </div>
-              <div className={`tabular-nums font-mono text-sm font-bold ${isIncome ? 'text-black dark:text-white' : 'text-black/50 dark:text-white/50'}`}>
+              <div className={`tabular-nums font-mono text-sm font-bold whitespace-nowrap flex-shrink-0 ${isIncome ? 'text-black dark:text-white' : 'text-black/50 dark:text-white/50'}`}>
                 {isIncome ? '+' : '-'}₹{t.amount.toLocaleString('en-IN', { minimumFractionDigits: 0 })}
               </div>
             </div>
